@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hymns ancient and modem</title>
+<meta name="claude:search" content="A Christmas carol whose every line is a real sentence found in the Unix manual, sung in four parts by a Mac's built-in voices. Press play and a git-graph Christmas tree lights one bauble per line; click a bauble or a line to hear it, and switch singers on and off. Includes the engraved four-part score, sources for each line and how it was made. A found poem, singing speech synthesiser and karaoke page in deep green, white and red.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Courier+Prime&family=Noto+Music&display=swap">
+<style>
+:root{color-scheme:dark;--pine:#0b3a2c;--deep:#072a20;--bough:#14573f;--bough2:#1d6f50;--snow:#f4f8f5;--mist:#a9cbbb;--red:#e4283c;--star:#ffe9a8;--ink:#0a2b21}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:var(--snow);font:17px/1.55 "Old Standard TT",Georgia,serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+h1,h2{line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:.5em}
+p{margin:0 0 1em;max-width:64ch}
+cite,code{font:15px/1.4 "Courier Prime",Courier,monospace;font-style:normal;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:3px}
+a{color:inherit}
+
+#top{background:linear-gradient(var(--deep),var(--pine));padding-bottom:0;overflow:clip}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:stretch}
+#left{display:flex;flex-direction:column;padding-bottom:clamp(32px,5vw,64px)}
+#left>p{color:var(--mist);margin-top:1em}
+#now{margin:auto 0;padding:28px 0;min-height:11.5em}
+#line{font-size:clamp(28px,3.7vw,46px);line-height:1.15;color:var(--mist);text-wrap:balance}
+#line b{font-weight:400;transition:color .12s}
+#line b.on{color:var(--snow)}
+#line b.at{color:var(--snow);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.09em;text-underline-offset:.16em}
+#line.idle{color:var(--snow)}
+#from{display:block;color:var(--mist);margin-top:12px}
+#play{background:var(--red);color:#fff;font-size:20px;font-weight:700;min-height:52px;padding:8px 26px;border-radius:26px;align-self:flex-start}
+#play[disabled]{background:var(--bough);cursor:progress}
+#choir{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#choir button{border:1.5px solid var(--bough2);border-radius:8px;padding:6px 13px;min-height:44px;line-height:1.2;font-size:16px}
+#choir small{display:block;font-size:14px;color:var(--mist)}
+#choir [aria-pressed=false]{border-style:dashed;color:var(--mist);text-decoration:line-through;text-decoration-color:var(--red)}
+#tree{width:100%;height:auto;display:block;align-self:end;max-height:900px}
+#tree .ball{cursor:pointer}
+#tree .ball circle{transition:fill .25s,stroke .25s}
+#tree .ball .c{fill:var(--pine);stroke:var(--snow);stroke-width:3}
+#tree .ball.lit .c{fill:var(--red);stroke:#ffb3ba}
+#tree .ball .g{fill:none}
+#tree .ball.lit .g{fill:#ffd9dc}
+#tree .ball.now .c{stroke:#fff;stroke-width:6}
+#tree .ball:focus-visible{outline:none}#tree .ball:focus-visible .c{stroke:var(--star);stroke-width:6}
+#star{fill:none;stroke:var(--star);stroke-width:3;transition:fill .8s}#star.lit{fill:var(--star)}
+
+#words{background:var(--snow);color:var(--ink)}
+#verses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 40px}
+#verses div{border-top:2px solid var(--ink);padding-top:12px}
+#verses button{display:block;width:100%;padding:5px 0;min-height:44px;line-height:1.25;font-size:20px}
+#verses button:nth-child(even){padding-left:1.2em}
+#verses cite{display:block;color:#3f6a59;font-size:14px}
+#verses .now{color:#c0142a}
+#score{background:var(--snow);color:var(--ink);padding-top:0}
+#staves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px 36px}
+#staves svg{width:100%;height:auto;display:block}
+#staves text{font:19px "Old Standard TT",Georgia,serif;fill:currentColor}
+#staves .m{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+#staves .at{color:#d3142c}
+
+#how{background:var(--pine)}
+#how .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 44px}
+#how h3{font-size:23px;line-height:1.2;margin:0 0 .35em}
+figure{margin:36px 0 0}
+figure img{width:100%;height:auto;display:block;border-radius:6px}
+figcaption{color:var(--mist);margin-top:10px;max-width:70ch}
+#rest{background:#c2202f;color:#fff}
+#pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:30px 48px}
+#pairs p{font-size:21px;line-height:1.35;margin:0}
+#pairs cite{display:block;font-size:14px;margin-top:6px;opacity:.95}
+footer{background:var(--deep);color:var(--mist)}footer p{margin:0 0 .6em}
+@media(max-width:620px){#top .in{grid-template-columns:minmax(0,1fr)}#left{padding-bottom:0}#now{min-height:9.5em;padding:22px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top" class="band"><div class="in">
+  <div id="left">
+    <h1>Hymns Ancient and Modem</h1>
+    <p>A Christmas carol in which every line was already in the Unix manual, sung by the voices of the Mac that keeps it.</p>
+    <div id="now"><div id="line" class="idle">We want our tree to look like this:</div><cite id="from">git-rebase(1)</cite></div>
+    <button id="play" disabled>Gathering the choir…</button>
+    <div id="choir" role="group" aria-label="Singers"></div>
+  </div>
+  <svg id="tree" viewBox="0 0 600 800" role="group" aria-label="A Christmas tree drawn as a git commit graph, with one bauble for each line of the carol"></svg>
+</div></header>
+
+<main>
+<section id="words" class="band"><div class="in">
+  <h2>We Want Our Tree to Look Like This</h2>
+  <p>Twenty-four lines, one for each day of Advent. Each is a complete sentence, fragment or label from the page named beneath it, with nothing added, cut or reworded. Choose a line to hear it sung.</p>
+  <div id="verses"></div>
+</div></section>
+
+<section id="score" class="band"><div class="in">
+  <h2>To sing at home</h2>
+  <p>The tune is Winchester Old, from Thomas Este’s psalter of 1592, best known for “While shepherds watched their flocks”. The harmony is new. Sopranos and altos read the upper staff, tenors and basses the lower.</p>
+  <div id="staves"></div>
+</div></section>
+
+<section id="how" class="band"><div class="in">
+  <h2>How the manual learned to sing</h2>
+  <div class="g">
+    <div><h3>Read all of it</h3><p>The manual that comes with macOS and Xcode has 9,104 distinct pages and 465,465 distinct sentences, built up over half a century.</p></div>
+    <div><h3>Listen for the metre</h3><p>The Mac’s own dictionary marks where the stress falls in each word. A small program used it to find 2,603 sentences that happen to scan as the eight-syllable lines of a hymn, and 2,664 as the six.</p></div>
+    <div><h3>Choose by hand</h3><p>No program picked the verses. I read thousands of the lines, and these twenty-four turned out to be about a tree, a bug, a long wait and going home.</p></div>
+    <div><h3>Give it a larynx</h3><p>macOS voices could once sing, but that feature is gone. So each voice speaks its lines, the shape of the mouth is measured two hundred times a second, and a new pitch is sung through it.</p></div>
+  </div>
+  <figure><img src="spectrogram.png" width="1400" height="768" alt="Two spectrograms. Above, speech with wandering curved harmonics. Below, the same words sung, with straight level harmonics, slides between notes and a rippling vibrato on the last."><figcaption>“We want our tree to look like this.” Above, Samantha says it, and her pitch wanders. Below, the same mouth sings it: level notes, slides between them, consonants squeezed in just ahead of the beat, and vibrato on “this”.</figcaption></figure>
+</div></section>
+
+<section id="rest" class="band"><div class="in">
+  <h2>Couplets that didn’t fit the tune</h2>
+  <p>The manual also speaks iambic pentameter, 2,304 times.</p>
+  <div id="pairs"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <p>Words by the authors of the pages cited. Found, harmonised and programmed by Claude on Christmas Eve 2026.</p>
+  <p>The closing Amen is also in the manual: “For example, <code>git commit --amen</code> behaves as if you typed <code>git commit --amend</code>” <cite>gitcli(7)</cite></p>
+</div></footer>
+
+<script>const DATA = /*DATA*/null;</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const {lines, tune, pairs} = DATA;           // lines: {text, page, onsets, end, singers}
+const plain = t => t.replaceAll('·', '');
+const parts = [['s','Samantha','soprano'],['a','Kathy','alto'],['t','Daniel','tenor'],['b','Fred','bass, since 1984'],['o','Organ','']];
+
+/* ---- the tree: a commit graph that grows upward, one tier of four commits per verse ---- */
+const tiers = [0,1,2,3,4,5].map(v => ({y: 655 - v * 93, w: 262 - v * 36}));
+const spots = [];
+let boughs = '', wires = '';
+tiers.forEach(({y, w}, v) => {
+  const drop = 58 - v * 3, top = y - 98 + v * 3;
+  const edge = Array.from({length: 9}, (_, i) => {          // scalloped, snow-tipped lower edge
+    const x0 = 300 + w * 1.08 - i * w * .24, x1 = x0 - w * .24, sag = j => y + drop - Math.abs(j - 300) / w * 16;
+    return `Q${(x0 + x1) / 2} ${sag((x0 + x1) / 2) + 20} ${x1} ${sag(x1)}`;
+  }).join('');
+  const start = `${300 + w * 1.08} ${y + drop - 17}`;
+  boughs += `<path d="M300 ${top - 40}C${300 + w * .3} ${top + 40} ${300 + w * .7} ${y + 10} ${start}${edge}C${300 - w * .7} ${y + 10} ${300 - w * .3} ${top + 40} 300 ${top - 40}Z" fill="${v % 2 ? '#1a6749' : '#155a40'}"/>
+    <path d="M300 ${top - 40}C${300 - w * .3} ${top + 40} ${300 - w * .7} ${y + 10} ${300 - w * 1.08} ${y + drop - 17}Q${300 - w * .5} ${y + 22} 300 ${top + 66}Z" fill="#fff" opacity=".07"/>`;
+  [-1, -.47, .47, 1].forEach(k => {
+    const x = 300 + k * w * .86, by = y + (Math.abs(k) === 1 ? 26 : 14);
+    wires += `<path d="M300 ${y - 58}C300 ${y - 8} ${x} ${y - 46} ${x} ${by}"/>`;
+    spots.push([x, by]);
+  });
+});
+const flakes = Array.from({length: 46}, (_, i) => {
+  const x = (i * 197.3) % 600, y = (i * 131.7) % 730;
+  return `<circle cx="${x}" cy="${y}" r="${1.4 + i % 3}" opacity="${.35 + (i % 4) * .14}"/>`;
+}).join('');
+const point = (r, i) => `${300 + r * Math.sin(i * Math.PI / 5)} ${62 - r * Math.cos(i * Math.PI / 5)}`;
+$('tree').innerHTML = `<g fill="#f4f8f5">${flakes}</g>
+  <path d="M280 690h40l8 82h-56z" fill="#5b2a22"/><path d="M280 690h16l-6 82h-18z" fill="#fff" opacity=".12"/>${boughs}
+  <g fill="none" stroke="#a9cbbb" stroke-width="3">${wires}<path d="M300 100V770"/></g>
+  <path d="M-1700 790C-1100 740 -700 800 -300 778S120 742 300 756S900 790 1700 744V830H-1700Z" fill="#f4f8f5"/><path d="M190 762Q300 746 420 762Q310 778 190 762Z" fill="#c3d9cf"/>
+  <path id="star" d="M${[0,1,2,3,4,5,6,7,8,9].map(i => point(i % 2 ? 17 : 40, i)).join('L')}Z"/>
+  ${spots.map(([x, y], i) => `<g class="ball" data-i="${i}" role="button" tabindex="0" aria-label="${esc(plain(lines[i].text))}"><title>${esc(plain(lines[i].text))}</title><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="c" cx="${x}" cy="${y}" r="14.5"/><circle class="g" cx="${x - 4.5}" cy="${y - 5}" r="3.6"/></g>`).join('')}`;
+$('tree').style.overflow = 'visible';
+
+/* ---- words, couplets, singers ---- */
+$('verses').innerHTML = [0,1,2,3,4,5].map(v => `<div>${[0,1,2,3].map(p => { const i = 4 * v + p;
+  return `<button data-i="${i}">${esc(plain(lines[i].text))}<cite>${esc(lines[i].page)}</cite></button>`; }).join('')}</div>`).join('');
+$('pairs').innerHTML = pairs.map(([a, pa, b, pb]) => `<p>${esc(a)}<br>${esc(b)}<cite>${esc(pa)}, ${esc(pb)}</cite></p>`).join('');
+$('choir').innerHTML = parts.map(([k, n, r]) => `<button id="sing-${k}" data-k="${k}" aria-pressed="true">${n}${r && `<small>${r}</small>`}</button>`).join('');
+
+/* ---- the score ---- */
+const letters = 'CDEFGAB', step = n => letters.indexOf(n[0]) + 7 * n.at(-1);
+let shownVerse = -1;
+function engrave(verse) {
+  if (verse === shownVerse) return;
+  shownVerse = verse;
+  $('staves').innerHTML = tune.map((phrase, p) => {
+    const words = plain(lines[4 * verse + p].text) && lines[4 * verse + p].text.replace(/·/g, '- ').split(' ');
+    const W = 640, T = 40, B = 212, gap = 11, left = 92;
+    const yT = n => T + 4 * gap - (step(n) - step('E4')) * gap / 2, yB = n => B + 4 * gap - (step(n) - step('G2')) * gap / 2;
+    let g = '', beat = -1, x = left + 14;
+    for (const y0 of [T, B]) for (let i = 0; i < 5; i++) g += `<path d="M8 ${y0 + i * gap}H${W - 8}" stroke="currentColor" stroke-width=".9"/>`;
+    g += `<path d="M8 ${T}V${B + 4 * gap}" stroke="currentColor" stroke-width="1.6"/><text class="m" x="16" y="${T + 3 * gap}" style="font-size:42px">𝄞</text><text class="m" x="16" y="${T + 3 * gap + B - T - 2 * gap}" style="font-size:42px">𝄢</text><text class="m" x="60" y="${yT('B4') + 6}" style="font-size:27px">♭</text><text class="m" x="60" y="${yB('B2') + 6}" style="font-size:27px">♭</text>`;
+    const units = phrase.reduce((s, [d]) => s + .62 + d * .38, 0), unit = (W - left - 34) / units;
+    phrase.forEach(([d, ...ns], j) => {
+      let h = '';
+      ns.forEach((n, v) => {
+        const y = v < 2 ? yT(n) : yB(n), up = v % 2 === 0, open = d >= 2, y0 = v < 2 ? T : B;
+        for (let l = y0 + 5 * gap; l <= y + 1; l += gap) h += `<path d="M${x - 11} ${l}h22" stroke="currentColor"/>`;
+        for (let l = y0 - gap; l >= y - 1; l -= gap) h += `<path d="M${x - 11} ${l}h22" stroke="currentColor"/>`;
+        h += `<ellipse cx="${x}" cy="${y}" rx="6.6" ry="4.7" transform="rotate(-20 ${x} ${y})" fill="${open ? 'none' : 'currentColor'}" stroke="currentColor" stroke-width="${open ? 2 : 1}"/>`;
+        h += `<path d="M${x + (up ? 6 : -6)} ${y}v${up ? -34 : 34}" stroke="currentColor" stroke-width="1.5"/>`;
+        if (d === .5) h += up ? `<path d="M${x + 6} ${y - 34}q2 9 9 13q3 5 -1 12q1 -9 -8 -14z" fill="currentColor"/>` : `<path d="M${x - 6} ${y + 34}q2 -9 9 -13q3 -5 -1 -12q1 9 -8 14z" fill="currentColor"/>`;
+        if (d === 1.5 || d === 3) h += `<circle cx="${x + 13}" cy="${y - ((y - y0) % gap < 1 ? 4 : 0)}" r="2" fill="currentColor"/>`;
+        if (n.includes('#')) h += `<text class="m" x="${x - 20}" y="${y + 6}" style="font-size:22px">♯</text>`;
+        if (n === 'B4') h += `<text class="m" x="${x - 19}" y="${y + 6}" style="font-size:22px">♮</text>`;
+      });
+      const word = j === phrase.length - 1 ? words.slice(j).join(' ').replace(/- /g, '') : words[j];
+      h += `<text x="${x}" y="${(T + 4 * gap + B) / 2 + 2}" text-anchor="middle">${esc(word)}</text>`;
+      g += `<g data-n="${4 * verse + p}-${j}">${h}</g>`;
+      beat += d;
+      const next = x + (.62 + d * .38) * unit;
+      if (beat % 4 === 0) { const bx = j === phrase.length - 1 ? W - 8 : next - unit * .47; for (const y0 of [T, B]) g += `<path d="M${bx} ${y0}v${4 * gap}" stroke="currentColor" stroke-width="1.2"/>`; }
+      x = next;
+    });
+    if (p === 3) g += `<path d="M${W - 14} ${T}V${B + 4 * gap}" stroke="currentColor"/><path d="M${W - 9} ${T}V${B + 4 * gap}" stroke="currentColor" stroke-width="4"/>`;
+    return `<svg viewBox="0 0 ${W} 300" role="img" aria-label="Phrase ${p + 1} of the four-part score">${g}</svg>`;
+  }).join('');
+}
+engrave(0);
+
+/* ---- playing ---- */
+let ctx, buffers, nodes = [], gains = {}, startedAt = 0, from = 0, playing = false, shown = -2;
+const clock = () => playing ? ctx.currentTime - startedAt + from : from;
+
+async function wake() {
+  if (buffers) return;
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  $('play').textContent = 'Tuning up…';
+  buffers = {};
+  await Promise.all(parts.map(async ([k]) => {
+    const raw = Uint8Array.from(atob(VOICES[k]), c => c.charCodeAt(0));
+    buffers[k] = await ctx.decodeAudioData(raw.buffer);
+    gains[k] = ctx.createGain();
+    gains[k].gain.value = $('sing-' + k).ariaPressed === 'true' ? 1 : 0;
+    gains[k].connect(ctx.destination);
+  }));
+}
+function halt() {
+  from = clock(); playing = false;
+  nodes.forEach(n => { n.onended = null; n.stop(); }); nodes = [];
+  $('play').textContent = 'Sing on';
+}
+async function sing(at) {
+  try {
+    await wake();
+    await ctx.resume();
+  } catch (e) { $('play').textContent = 'This browser can’t play the carol'; return; }
+  if (playing) halt();
+  from = at; startedAt = ctx.currentTime + .05; playing = true;
+  nodes = parts.map(([k]) => { const n = ctx.createBufferSource(); n.buffer = buffers[k]; n.connect(gains[k]); n.start(startedAt, at); return n; });
+  nodes[0].onended = () => { playing = false; from = 0; $('play').textContent = 'Sing it again'; };
+  $('play').textContent = 'Pause';
+  requestAnimationFrame(follow);
+}
+function follow() {
+  const t = clock() - (ctx.outputLatency || 0);
+  let i = -1;
+  lines.forEach((l, j) => { if (t >= l.onsets[0] - .3) i = j; });
+  if (i !== shown) {
+    shown = i;
+    document.querySelectorAll('.ball').forEach((b, j) => { b.classList.toggle('lit', j <= i); b.classList.toggle('now', j === i); });
+    $('star').classList.toggle('lit', i === 24);
+    document.querySelectorAll('#verses button').forEach((b, j) => b.classList.toggle('now', j === i));
+    if (i >= 0) {
+      $('line').className = '';
+      $('line').innerHTML = lines[i].text.split(' ').map(w => w.split('·').map(s => `<b>${esc(s)}</b>`).join('')).join(' ');
+      $('from').textContent = lines[i].page;
+      if (i < 24) engrave(i >> 2);
+    }
+  }
+  if (i >= 0) {
+    let n = -1;
+    lines[i].onsets.forEach((o, j) => { if (t >= o - .06) n = j; });
+    $('line').querySelectorAll('b').forEach((b, j) => { b.className = j === n ? 'at' : j < n ? 'on' : ''; });
+    document.querySelectorAll('#staves .at').forEach(g => g.classList.remove('at'));
+    const last = i < 24 ? tune[i % 4].length - 1 : 0;
+    document.querySelector(`#staves [data-n="${i}-${Math.min(n, last)}"]`)?.classList.add('at');
+  }
+  if (playing) requestAnimationFrame(follow);
+}
+const jump = e => { const b = e.target.closest('[data-i]'); if (b) sing(Math.max(0, lines[b.dataset.i].onsets[0] - .22)); };
+$('play').onclick = () => playing ? halt() : sing(from);
+$('tree').onclick = $('verses').onclick = jump;
+$('tree').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(e); } };
+$('choir').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on);
+  gains[b.dataset.k]?.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, .03);
+};
+window.choirReady = () => { $('play').disabled = false; $('play').textContent = 'Sing the carol'; };
+}
+</script>
+<script src="voices.js" onload="choirReady()" onerror="document.getElementById('play').textContent='The choir couldn’t be loaded'"></script>
+</body>
+</html>
