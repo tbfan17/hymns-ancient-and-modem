@@ -150,6 +150,11 @@ def sing(job):
     fade = np.interp(np.arange(n), [0, n - .22 * FPS, n - 1], [1, 1, 0]) * (own >= 0)
     env = np.exp(env + (gain * np.log(10) / 20)[:, None]) * smooth(fade, 7)[:, None]
 
+    return larynx(env, voice, melody(pitches, onsets, end, n, rng), rng)
+
+
+def melody(pitches, onsets, end, n, rng):
+    """The larynx's pitch in Hz, frame by frame: slides, vibrato and a little human drift."""
     t = np.arange(n) / FPS
     note = np.zeros(n)
     since = np.zeros(n)
@@ -159,9 +164,7 @@ def sing(job):
     note[t < onsets[0] - .05] = pitches[0]
     vibrato = np.clip((since - .3) / .4, 0, 1) * .17 * np.sin(2 * np.pi * (rng.uniform(5.1, 5.7) * t + rng.random()))
     drift = np.interp(t, np.arange(0, end + 1, .4), rng.normal(0, .05, len(np.arange(0, end + 1, .4))))
-    f0 = hz(smooth(note, 17) + vibrato + drift)
-
-    return larynx(env, voice, f0, rng)
+    return hz(smooth(note, 17) + vibrato + drift)
 
 
 def larynx(env, voice, f0, rng):
@@ -266,8 +269,8 @@ def arrange():
     return lines, chords, t
 
 
-def main():
-    folder, out_wav, out_json = sys.argv[1:4]
+def perform(singer, folder, out_wav, out_json):
+    """Render every part with the given singer, add the organ and the room, and save the sound and its timing."""
     lines, chords, total = arrange()
     jobs, places = [], []
     lead = .25  # room before the first beat for an opening consonant
@@ -278,7 +281,7 @@ def main():
                              [o - begin + lead for o in onsets], end - begin + lead, 1000 * i + 10 * ord(part) + desk))
                 places.append((part, begin - lead, desk))
     with ProcessPoolExecutor() as pool:
-        sung = list(pool.map(sing, jobs, chunksize=2))
+        sung = list(pool.map(singer, jobs, chunksize=2))
     size = int((total + .5) * SR)
     stems = {p: np.zeros(size) for p in "satb"}
     for (part, at, desk), x in zip(places, sung):
@@ -306,4 +309,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    perform(sing, *sys.argv[1:4])

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hymns ancient and modem</title>
-<meta name="claude:search" content="A Christmas carol whose every line is a real sentence found in the Unix manual, sung in four parts by a Mac's built-in voices. Press play and a git-graph Christmas tree lights one bauble per line; click a bauble or a line to hear it, and switch singers on and off. Includes the engraved four-part score, sources for each line and how it was made. A found poem, singing speech synthesiser and karaoke page in deep green, white and red.">
+<meta name="description" content="A Christmas carol in which every line was already in the Unix manual.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Courier+Prime&family=Noto+Music&display=swap">
 <style>
@@ -83,7 +83,7 @@ footer{background:var(--deep);color:var(--mist)}footer p{margin:0 0 .6em}
 <header id="top" class="band"><div class="in">
   <div id="left">
     <h1>Hymns Ancient and Modem</h1>
-    <p>A Christmas carol in which every line was already in the Unix manual, sung by the voices of the Mac that keeps it.</p>
+    <p>A Christmas carol in which every line was already in the Unix manual, set for four voices. The choir sings only the vowels. The consonants are up to you.</p>
     <div id="now"><div id="line" class="idle">We want our tree to look like this:</div><cite id="from">git-rebase(1)</cite></div>
     <button id="play" disabled>Gathering the choir…</button>
     <div id="choir" role="group" aria-label="Singers"></div>
@@ -94,7 +94,7 @@ footer{background:var(--deep);color:var(--mist)}footer p{margin:0 0 .6em}
 <main>
 <section id="words" class="band"><div class="in">
   <h2>We Want Our Tree to Look Like This</h2>
-  <p>Twenty-four lines, one for each day of Advent. Each is a complete sentence, fragment or label from the page named beneath it, with nothing added, cut or reworded. Choose a line to hear it sung.</p>
+  <p>Twenty-four lines, one for each day of Advent. Each is a complete sentence, fragment or label from the page named beneath it, with nothing added, cut or reworded. Choose a line to sing along with it.</p>
   <div id="verses"></div>
 </div></section>
 
@@ -110,9 +110,8 @@ footer{background:var(--deep);color:var(--mist)}footer p{margin:0 0 .6em}
     <div><h3>Read all of it</h3><p>The manual that comes with macOS and Xcode has 9,104 distinct pages and 465,465 distinct sentences, built up over half a century.</p></div>
     <div><h3>Listen for the metre</h3><p>The Mac’s own dictionary marks where the stress falls in each word. A small program used it to find 2,603 sentences that happen to scan as the eight-syllable lines of a hymn, and 2,664 as the six.</p></div>
     <div><h3>Choose by hand</h3><p>No program picked the verses. I read thousands of the lines, and these twenty-four turned out to be about a tree, a bug, a long wait and going home.</p></div>
-    <div><h3>Give it a larynx</h3><p>macOS voices could once sing, but that feature is gone. So each voice speaks its lines, the shape of the mouth is measured two hundred times a second, and a new pitch is sung through it.</p></div>
+    <div><h3>Give it a larynx</h3><p>macOS voices could once sing, but that feature is gone. So in the full version each voice speaks its lines, the shape of the mouth is measured two hundred times a second, and a new pitch is sung through it.</p><p>Apple’s licence keeps recordings of those voices off the web, so this page has a choir synthesised from nothing. To hear the words, <a href="https://github.com/tbfan17/hymns-ancient-and-modem">build the carol on your own Mac</a>.</p></div>
   </div>
-  <figure><img src="spectrogram.png" width="1400" height="768" alt="Two spectrograms. Above, speech with wandering curved harmonics. Below, the same words sung, with straight level harmonics, slides between notes and a rippling vibrato on the last."><figcaption>“We want our tree to look like this.” Above, Samantha says it, and her pitch wanders. Below, the same mouth sings it: level notes, slides between them, consonants squeezed in just ahead of the beat, and vibrato on “this”.</figcaption></figure>
 </div></section>
 
 <section id="rest" class="band"><div class="in">
@@ -134,7 +133,7 @@ const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const {lines, tune, pairs} = DATA;           // lines: {text, page, onsets, end, singers}
 const plain = t => t.replaceAll('·', '');
-const parts = [['s','Samantha','soprano'],['a','Kathy','alto'],['t','Daniel','tenor'],['b','Fred','bass, since 1984'],['o','Organ','']];
+const parts = [['s','Soprano',''],['a','Alto',''],['t','Tenor',''],['b','Bass',''],['o','Organ','']];
 
 /* ---- the tree: a commit graph that grows upward, one tier of four commits per verse ---- */
 const tiers = [0,1,2,3,4,5].map(v => ({y: 655 - v * 93, w: 262 - v * 36}));

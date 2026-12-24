@@ -32,5 +32,7 @@ for f in carol carol-{s,a,t,b,o}; do
 done
 wait
 python3 6_page.py $w/sentences.tsv $w/timing.json $w/sound $w/spoken
+python3 7_publish.py $w/public
+python3 test_singing.py $w/public/carol.wav $w/public/timing.json
 cp $w/sound/carol.m4a "../We Want Our Tree to Look Like This.m4a"
 echo "done; working files are in $w"

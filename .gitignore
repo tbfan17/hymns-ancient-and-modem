@@ -1,0 +1,9 @@
+# The full version, sung by the Mac's own voices. Apple's licence keeps recordings of them private;
+# src/build.sh makes these on your Mac.
+/index.html
+/voices.js
+/spectrogram.png
+/*.m4a
+
+__pycache__/
+.DS_Store
